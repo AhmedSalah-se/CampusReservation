@@ -1,0 +1,30 @@
+@startuml
+skinparam dpi 160
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam actorBorderColor #20548F
+skinparam ArrowColor #20548F
+skinparam rectangle {
+  BorderColor #20548F
+  BackgroundColor #F5F8FC
+  RoundCorner 12
+}
+title Roles and permissions
+
+actor "Student\nZIAD, Ahmed" as S
+actor "Doctor\nDr. Marco" as D
+actor "Staff / TA\nhuessin" as T
+actor "Admin\nAli" as A
+
+rectangle "<b>Can book</b> (max 2 h)\n• Study rooms (library): instant\n• Sports fields: instant\n----\n<b>Can do</b>\n• Search, cancel, modify\n• Check in, join waitlist\n• Calendar, notifications\n----\n<color:#B00020>Cannot book labs, halls, equipment</color>" as SP
+rectangle "<b>Can book</b> (max 4 h)\n• Labs: training + safety review\n• Halls: admin approval\n• Equipment: instant\n   (3D printer needs training)\n----\n<b>Can do</b>\n• Search, cancel, modify\n• Check in, join waitlist\n• Calendar, notifications" as DP
+rectangle "<b>Can book</b> (max 4 h)\n• Halls: admin approval\n• Equipment: instant\n----\n<b>Can do</b>\n• Front desk: record check-in,\n   no-show, release unused\n• Search, cancel, modify\n• Calendar, notifications\n----\n<color:#B00020>Cannot book labs</color>" as TP
+rectangle "<b>Cannot book anything</b>\n----\n<b>Controls everything</b>\n• Users: add, edit (role, trainings)\n• Catalog: add, edit resources, maintenance\n• Approve / reject / cancel requests\n• Front desk actions\n• Reports: utilization,\n   cancellations, daily schedule\n• Import / export calendar" as AP
+
+S --> SP
+D --> DP
+T --> TP
+A --> AP
+DP -[dashed]-> AP : lab & hall requests\nwait for approval
+TP -[dashed]-> AP : hall requests\nwait for approval
+@enduml

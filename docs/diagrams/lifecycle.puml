@@ -1,0 +1,20 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam state {
+ BackgroundColor #F5F8FC
+ BorderColor #20548F
+}
+[*] --> SafetyReview : lab
+[*] --> PendingApproval : needs approval
+[*] --> Confirmed : instant / admin
+SafetyReview --> Confirmed : Approve
+PendingApproval --> Confirmed : Approve
+SafetyReview --> Rejected : Reject
+PendingApproval --> Rejected : Reject
+SafetyReview --> Cancelled : Cancel
+PendingApproval --> Cancelled : Cancel
+Confirmed --> Cancelled : Cancel
+Confirmed --> CheckedIn : CheckIn
+Confirmed --> NoShow : NoShow
+@enduml

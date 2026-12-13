@@ -1,0 +1,52 @@
+@startuml
+!include common.iuml
+abstract class ResourceCreator <<Creator>> {
+  # {abstract} CreateResource() : Resource
+  + Create(name, building, capacity, owner) : Resource
+  + {static} For(type : ResourceType) : ResourceCreator
+}
+class StudyRoomCreator {
+  # CreateResource() : Resource
+}
+class SportsFieldCreator {
+  # CreateResource() : Resource
+}
+class LabCreator {
+  # CreateResource() : Resource
+}
+class HallCreator {
+  # CreateResource() : Resource
+}
+class EquipmentCreator {
+  # CreateResource() : Resource
+}
+abstract class Resource <<Product>> {
+  + Name, Building, Capacity, Owner
+  + Features, OpenHour, CloseHour
+  + AllowedRoles
+  + RequiredTraining
+  + RequiresApproval, RequiresSafetyReview
+  + {abstract} Type : ResourceType
+}
+class StudyRoom
+class Lab
+class SportsField
+class Hall
+class Equipment
+ResourceCreator <|-- StudyRoomCreator
+ResourceCreator <|-- LabCreator
+ResourceCreator <|-- SportsFieldCreator
+ResourceCreator <|-- HallCreator
+ResourceCreator <|-- EquipmentCreator
+Resource <|-- StudyRoom
+Resource <|-- Lab
+Resource <|-- SportsField
+Resource <|-- Hall
+Resource <|-- Equipment
+StudyRoomCreator ..> StudyRoom : creates
+LabCreator ..> Lab : creates
+SportsFieldCreator ..> SportsField : creates
+HallCreator ..> Hall : creates
+EquipmentCreator ..> Equipment : creates
+ResourceCreator ..> Resource
+@enduml

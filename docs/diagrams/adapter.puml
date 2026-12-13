@@ -1,0 +1,26 @@
+@startuml
+!include common.iuml
+interface ICalendarService <<Target>> {
+  + Import(data : string) : List<CalendarEvent>
+  + Export(events) : string
+}
+class CalendarAdapter <<Adapter>> {
+  - _legacy : LegacyCampusCalendar
+  + Import(data : string) : List<CalendarEvent>
+  + Export(events) : string
+}
+class LegacyCampusCalendar <<Adaptee>> {
+  + ReadRecords(raw : string) : List<string[]>
+  + WriteRecord(date, time, minutes, title, resource) : string
+}
+class CalendarEvent {
+  + Title, ResourceName
+  + Start, End : DateTime
+  + Source
+}
+class MainForm <<Client>>
+MainForm --> ICalendarService
+ICalendarService <|.. CalendarAdapter
+CalendarAdapter o--> LegacyCampusCalendar
+CalendarAdapter ..> CalendarEvent : converts to/from
+@enduml

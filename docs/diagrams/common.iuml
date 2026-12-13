@@ -1,0 +1,11 @@
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classFontStyle bold
+skinparam class {
+  BackgroundColor #F5F8FC
+  BorderColor #20548F
+  ArrowColor #333333
+  StereotypeFontColor #20548F
+}
+hide empty members

@@ -1,0 +1,32 @@
+@startuml
+!include common.iuml
+left to right direction
+abstract class BookingHandler <<Handler>> {
+  - _next : BookingHandler
+  + SetNext(next : BookingHandler) : BookingHandler
+  + Handle(req : BookingRequest) : string
+}
+class BookingRequest {
+  + User, Resource, Start, End
+  + Ignore
+}
+class TimeCheck
+class RoleCheck
+class TrainingCheck
+class DurationCheck
+class HoursCheck
+class ConflictCheck
+class BookingService <<Client>> {
+  - _checks : BookingHandler
+  + Book(...) / Modify(...)
+}
+BookingHandler o--> BookingHandler : next
+BookingHandler ..> BookingRequest
+BookingHandler <|-- TimeCheck
+BookingHandler <|-- RoleCheck
+BookingHandler <|-- TrainingCheck
+BookingHandler <|-- DurationCheck
+BookingHandler <|-- HoursCheck
+BookingHandler <|-- ConflictCheck
+BookingService --> BookingHandler
+@enduml

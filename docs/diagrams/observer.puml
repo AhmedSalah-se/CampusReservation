@@ -1,0 +1,32 @@
+@startuml
+!include common.iuml
+class SlotNotifier <<Subject>> {
+  - _observers : List<ISlotObserver>
+  + Attach(o : ISlotObserver)
+  + Detach(o : ISlotObserver)
+  + Notify(resource, start, end)
+}
+interface ISlotObserver <<Observer>> {
+  + OnSlotReleased(resource, start, end)
+}
+class WaitlistEntry <<ConcreteObserver>> {
+  + User, Resource, Start, End, JoinedAt
+  + OnSlotReleased(resource, start, end)
+}
+class ActivityLogObserver <<ConcreteObserver>> {
+  - _write : Action<string>
+  + OnSlotReleased(resource, start, end)
+}
+class BookingService {
+  + Cancel(r) / Reject(r) / NoShow(r) / Modify(...)
+  + JoinWaitlist(...)
+}
+class User {
+  + Notifications : List<string>
+}
+SlotNotifier o--> "*" ISlotObserver
+ISlotObserver <|.. WaitlistEntry
+ISlotObserver <|.. ActivityLogObserver
+WaitlistEntry --> User : adds notification
+BookingService ..> SlotNotifier : Notify()
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+!include common.iuml
+class DataStore <<Singleton>> {
+  - {static} _instance : Lazy<DataStore>
+  + {static} Instance : DataStore
+  + Users : List<User>
+  + Resources : List<Resource>
+  + Reservations : List<Reservation>
+  + Waitlist : List<WaitlistEntry>
+  + ExternalEvents : List<CalendarEvent>
+  + Notifier : SlotNotifier
+  - DataStore()
+  + AddUser(u : User)
+  + AddResource(r : Resource)
+  + NextReservationId() : int
+  - Seed()
+}
+note right of DataStore : DataStore() calls Seed()\nto load the sample data.
+class BookingService
+class MainForm
+class ConflictCheck
+class LoginForm
+BookingService ..> DataStore : Instance
+MainForm ..> DataStore : Instance
+ConflictCheck ..> DataStore : Instance
+LoginForm ..> DataStore : Instance
+@enduml

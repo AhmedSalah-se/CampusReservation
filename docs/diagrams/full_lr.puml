@@ -1,0 +1,126 @@
+@startuml
+!include common.iuml
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 60
+left to right direction
+package "UI" {
+  class LoginForm
+  class MainForm
+}
+package "Services" {
+  class BookingService
+}
+package "Models" {
+  class User {
+  Name
+  Role
+  Trainings
+  Notifications
+  MaxHours
+  RoleLabel
+}
+  abstract class Resource
+  class StudyRoom
+  class Lab
+  class Hall
+  class Equipment
+  class SportsField
+  class Reservation <<Context>>
+  class CalendarEvent
+}
+package "Singleton" {
+  class DataStore <<Singleton>>
+}
+package "Factory Method" {
+  abstract class ResourceCreator <<Creator>>
+  class StudyRoomCreator
+  class LabCreator
+  class HallCreator
+  class EquipmentCreator
+  class SportsFieldCreator
+}
+package "State" {
+  interface IReservationState
+  abstract class ReservationStateBase
+  class SafetyReviewState
+  class PendingApprovalState
+  class ConfirmedState
+  class CheckedInState
+  class CancelledState
+  class RejectedState
+  class NoShowState
+}
+package "Chain of Responsibility" {
+  abstract class BookingHandler <<Handler>>
+  class TimeCheck
+  class RoleCheck
+  class TrainingCheck
+  class DurationCheck
+  class HoursCheck
+  class ConflictCheck
+}
+package "Observer" {
+  class SlotNotifier <<Subject>>
+  interface ISlotObserver
+  class WaitlistEntry
+  class ActivityLogObserver
+}
+package "Adapter" {
+  interface ICalendarService <<Target>>
+  class CalendarAdapter <<Adapter>>
+  class LegacyCampusCalendar <<Adaptee>>
+}
+MainForm --> BookingService
+MainForm --> ICalendarService
+MainForm ..> ResourceCreator
+LoginForm ..> DataStore
+BookingService --> DataStore
+MainForm --> DataStore
+BookingService --> BookingHandler
+BookingService ..> SlotNotifier
+DataStore *-- SlotNotifier
+DataStore o-- User
+DataStore o-- Resource
+DataStore o-- Reservation
+Resource <|-- StudyRoom
+Resource <|-- Lab
+Resource <|-- Hall
+Resource <|-- Equipment
+Resource <|-- SportsField
+ResourceCreator <|-- StudyRoomCreator
+ResourceCreator <|-- LabCreator
+ResourceCreator <|-- HallCreator
+ResourceCreator <|-- EquipmentCreator
+ResourceCreator <|-- SportsFieldCreator
+ResourceCreator ..> Resource
+Reservation --> User
+Reservation --> Resource
+Reservation o-- IReservationState
+IReservationState <|.. ReservationStateBase
+ReservationStateBase <|-- SafetyReviewState
+ReservationStateBase <|-- PendingApprovalState
+ReservationStateBase <|-- ConfirmedState
+ReservationStateBase <|-- CheckedInState
+ReservationStateBase <|-- CancelledState
+ReservationStateBase <|-- RejectedState
+ReservationStateBase <|-- NoShowState
+BookingHandler o-- BookingHandler : next
+BookingHandler <|-- TimeCheck
+BookingHandler <|-- RoleCheck
+BookingHandler <|-- TrainingCheck
+BookingHandler <|-- DurationCheck
+BookingHandler <|-- HoursCheck
+BookingHandler <|-- ConflictCheck
+SlotNotifier o-- ISlotObserver
+ISlotObserver <|.. WaitlistEntry
+ISlotObserver <|.. ActivityLogObserver
+WaitlistEntry --> User
+ICalendarService <|.. CalendarAdapter
+CalendarAdapter o-- LegacyCampusCalendar
+CalendarAdapter ..> CalendarEvent
+legend right
+  Files: UI, Services and Models are all in Program.cs.
+  Each pattern package is one file in Patterns/ (1_Singleton.cs ... 6_ChainOfResponsibility.cs).
+endlegend
+@enduml

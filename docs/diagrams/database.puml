@@ -1,0 +1,64 @@
+@startuml
+skinparam dpi 160
+!include common.iuml
+
+title Data model (in-memory DataStore, Singleton)
+hide circle
+skinparam entity {
+  BackgroundColor #F5F8FC
+  BorderColor #20548F
+}
+entity "USER" as U {
+  * Id : int <<PK>>
+  --
+  Name : string
+  Role : Student | Faculty | Staff | Admin
+  Trainings : list<string>
+  Notifications : list<string>
+  MaxHours : 2 (student) / 4 (others)
+}
+entity "RESOURCE" as R {
+  * Id : int <<PK>>
+  --
+  Type : StudyRoom | SportsField | Lab | Hall | Equipment
+  Name : string
+  Building : string
+  Capacity : int
+  Features : list<string>
+  Owner : string
+  OpenHour / CloseHour : int
+  IsAccessible : bool
+  AllowedRoles : list<Role>
+  RequiredTraining : string
+  RequiresApproval : bool
+  RequiresSafetyReview : bool
+  MaintenanceFrom / MaintenanceTo : DateTime?
+}
+entity "RESERVATION" as RS {
+  * Id : int <<PK>>
+  --
+  * UserId : int <<FK>>
+  * ResourceId : int <<FK>>
+  Start / End : DateTime
+  Status (State) : Pending Approval | Safety Review |
+   Confirmed | Checked In | Rejected |
+   Cancelled | No-Show
+}
+entity "WAITLIST_ENTRY" as W {
+  * UserId : int <<FK>>
+  * ResourceId : int <<FK>>
+  --
+  Start / End : DateTime
+}
+entity "CALENDAR_EVENT" as C {
+  Title : string
+  ResourceName : string <<ref Resource.Name>>
+  --
+  Start / End : DateTime
+}
+U ||--o{ RS : makes
+R ||--o{ RS : "is booked in"
+U ||--o{ W : joins
+R ||--o{ W : "has queue"
+R ||..o{ C : "blocked by (imported)"
+@enduml
